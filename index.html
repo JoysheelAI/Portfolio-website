@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jozyo | Software Dev</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="./images/logo.png" alt="Jozyo Logo">
+      </div>
+      <div class="hamburger">&#9776;</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h2>Hello<span class="dot">.</span></h2>
+        <h1>I’m Joysheel</h1>
+        <h3>Software Developer</h3>
+        <div class="hero-buttons">
+          <button class="btn-primary" id="projectBtn">Got a project?</button>
+          <button class="btn-outline" id="resumeBtn">My resume</button>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="./images/jozyo.png" alt="Jozyo Image">
+        <div class="glow-circle"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="tech-stack">
+    <ul>
+      <li>🌐 HTML5</li>
+      <li>🎨 CSS</li>
+      <li>⚙️ JavaScript</li>
+      <li>🖌️ Canva Designer</li>
+      <li>⚽ Street Dribbler</li>
+      <li>🧩 Framer</li>
+    </ul>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-services">
+      <div class="service">🐍 Python x AI/ML</div>
+      <div class="service">🎨 Canva Content Creation</div>
+      <div class="service">🌐 Web Development</div>
+    </div>
+
+    <div class="about-text">
+      <h2>About me</h2>
+      <p>
+        It all began with football on my terrace — where I trained like I was already in the World Cup 😤. That same energy led me into the digital game: Python and AI/ML became my coding dojo, Canva unlocked my design instincts, and Framer brought my web ideas to life with motion. Now, I’m building websites, editing content, and mastering both dev and design — all in ghost mode. This is my era.
+      </p>
+
+      <div class="stats">
+        <div><strong>20+</strong><br>Completed Projects</div>
+        <div><strong>95%</strong><br>Client satisfaction</div>
+        <div><strong>1+</strong><br>Years of experience</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>🚀 Featured Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <h3>🧠 Pomodoro App</h3>
+        <p>A productivity timer app built using PyQt5 that helps you focus, stay consistent, and build discipline — one tomato at a time 🍅.</p>
+        <a href="https://github.com/JoysheelAI/pomodoro-timer" target="_blank" class="github-link">🔗 View on GitHub</a>
+      </div>
+      <div class="project-card">
+        <h3>🕹️ Dungeon of the Dread</h3>
+        <p>A thrilling Python-based dungeon adventure game. Battle monsters, explore the unknown, and conquer the dread — pixel by pixel.</p>
+        <a href="https://github.com/JoysheelAI/Dungeon-of-Dread" target="_blank" class="github-link">🔗 View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>📬 Let's Work Together</h2>
+    <p>Got a project in mind or just wanna vibe with code, design, or football? Hit me up ✌️</p>
+    <button class="btn-primary">Contact Me</button>
+  </section>
+
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Let's Connect 👋</h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>📬 Thanks for Reaching Out!</h2>
+      <p><strong>Name:</strong> Joysheel Kumar Pani</p>
+      <p><strong>Phone:</strong> 8456976412</p>
+      <p><strong>Email:</strong> joysheelai777@gmail.com</p>
+    </div>
+  </div>
+
+  <script>
+    const contactBtn = document.querySelector('.contact .btn-primary');
+    const contactModal = document.getElementById('contactModal');
+    const infoModal = document.getElementById('infoModal');
+    const closeBtns = document.querySelectorAll('.close');
+    const contactForm = document.getElementById('contactForm');
+
+    contactBtn.addEventListener('click', () => {
+      contactModal.style.display = 'flex';
+    });
+
+    closeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        contactModal.style.display = 'none';
+        infoModal.style.display = 'none';
+      });
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactModal.style.display = 'none';
+      infoModal.style.display = 'flex';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === contactModal) contactModal.style.display = 'none';
+      if (e.target === infoModal) infoModal.style.display = 'none';
+    });
+
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('toggle');
+    });
+
+    const projectBtn = document.getElementById('projectBtn');
+    projectBtn.addEventListener('click', () => {
+      contactModal.style.display = 'flex';
+    });
+
+    
+    const resumeBtn = document.getElementById('resumeBtn');
+    resumeBtn.addEventListener('click', () => {
+      window.open('resume.html', '_blank');
+    });
+  </script>
+
+</body>
+</html>
